@@ -36,6 +36,21 @@ export class BookSearch {
         
       }
     });
-  }
+  };
+
+  highlightParts(text: string): string[] {
+  const term = this.query().trim();
+  if (!term) return [text];
+
+  const regex = new RegExp(`(${term})`, 'ig');
+  return text.split(regex).filter(part => part.length > 0);
+}
+
+isMatch(part: string): boolean {
+  const term = this.query().trim();
+  return !!term && part.toLowerCase() === term.toLowerCase();
+}
+
+  
 }
 

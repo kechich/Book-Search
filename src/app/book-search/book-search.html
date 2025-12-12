@@ -21,7 +21,11 @@
     <ul>
       @for (book of books(); track book.title) {
         <li>
-          <strong>{{ book.title }}</strong>
+          <strong>
+            @for (part of highlightParts(book.title); track $index) {
+              <span [class.highlight]="isMatch(part)">{{ part }}</span>
+            }
+          </strong>
           @if (book.authors) {
             <span> — {{ book.authors.join(', ') }}</span>
           }

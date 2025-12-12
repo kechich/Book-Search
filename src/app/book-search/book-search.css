@@ -31,3 +31,6 @@ li {
   margin-bottom: 0.5rem;
   background-color: #fafafa;
 }
+.highlight {
+  background-color: yellow;
+}
