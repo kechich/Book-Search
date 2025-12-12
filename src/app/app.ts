@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { BookSearch } from './book-search/book-search';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [BookSearch],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
